@@ -40,12 +40,6 @@ Ship class >> validatePosition: aPosition [
 		Error signal: 'Position must be greater than 1.' ]
 ]
 
-{ #category : 'copying' }
-Ship >> copy [
-
-	^ self class createWith: id and: position
-]
-
 { #category : 'comparing' }
 Ship >> equals: anotherShip [
 	"This would be a complete comparison, but I'll go for another alternative since id is unique for every player

@@ -179,9 +179,3 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 	aShip := aShipListTemplate at: 1.
 	self assert: (aGame ship: aShip isIn: 10)
 ]
-
-{ #category : 'tests' }
-GameTest >> testPruebaDeQueAndaElGit [
-
-	self assert: true
-]
