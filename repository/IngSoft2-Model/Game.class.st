@@ -88,20 +88,6 @@ Game >> retrievePositions [
 	^ ships collect: [ :ship | ship retrievePosition ].
 ]
 
-{ #category : 'accessing' }
-Game >> ship: aShip isIn: aPosition [
-
-	| detectedShip errorMessage |
-	errorMessage := '' join: {
-			                'There is no ship with ID: '.
-			                aShip id asString.
-			                '.' }.
-	detectedShip := ships
-		                detect: [ :ship | ship equals: aShip ]
-		                ifNone: [ Error signal: errorMessage ].
-	^ detectedShip isIn: aPosition
-]
-
 { #category : 'checking' }
 Game >> stillPlaying [
 

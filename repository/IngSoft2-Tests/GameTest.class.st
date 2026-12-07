@@ -36,7 +36,7 @@ GameTest >> setUp [
 { #category : 'tests' }
 GameTest >> test010WhenThePlayerThrowsItsShipMovesForward [
 
-	| aGame aDie aGoalMark aShip |
+	| aGame aDie aGoalMark positions expectedPositions |
 	"aShipName := 'Pato'. DEPRECATED
 	aListOfNames := { 'Pato'. 'Mati' }. DEPRECATED"
 	aGoalMark := 12.
@@ -45,9 +45,13 @@ GameTest >> test010WhenThePlayerThrowsItsShipMovesForward [
 
 	aGame nextPlayerPlays.
 
-	aShip := aShipListTemplate at: 1.
+	positions := '
+	' join: aGame retrievePositions.
 
-	self assert: (aGame ship: aShip isIn: 7)
+	expectedPositions := 'Ship ID: 1, Position: 7.
+	Ship ID: 2, Position: 1.'.
+
+	self assert: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -73,7 +77,7 @@ GameTest >> test011WhenThePlayersShipIsInTheGoalMarkOrGreaterThenItWins [
 { #category : 'tests' }
 GameTest >> test012WhenTheGameIsPlayedAFullRoundAllPlayersShipsMoved [
 
-	| aGame aDie aGoalMark shipOne shipTwo |
+	| aGame aDie aGoalMark positions expectedPositions |
 	"aListOfNames := { 'Pato'. 'Mati' }. DEPRECATED"
 	aGoalMark := 12.
 	aDie := LoadedDie createWith: 6.
@@ -84,11 +88,13 @@ GameTest >> test012WhenTheGameIsPlayedAFullRoundAllPlayersShipsMoved [
 	"aShip := (aGame returnPlayerWithId: 1) ship.
 	anotherShip := (aGame returnPlayerWithId: 2) ship. DEPRECATED"
 
-	shipOne := aShipListTemplate at: 1.
-	shipTwo := aShipListTemplate at: 2.
+	positions := '
+	' join: aGame retrievePositions.
 
-	self assert: (aGame ship: shipOne isIn: 7).
-	self assert: (aGame ship: shipTwo isIn: 7)
+	expectedPositions := 'Ship ID: 1, Position: 7.
+	Ship ID: 2, Position: 7.'.
+
+	self assert: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -102,14 +108,14 @@ GameTest >> test013WhenTheGameIsPlayedUntilIsFinishedTheresAWinner [
 
 	self playFullGameIn: aGame.
 
-	aShip := aShipListTemplate at: 1.
+	aShip := aShipListTemplate first.
 
 	self assert: (aGame isWinner: aShip)
 ]
 
 { #category : 'tests' }
-GameTest >> test014WhenTryingToAskPositionOfANotPlayingPersonItRaisesError [
-
+GameTest >> test014Deprecated [
+	" DEPRECATED
 	| aGame aDie aGoalMark aShip |
 	aGoalMark := 12.
 	aDie := LoadedDie createWith: 6.
@@ -120,12 +126,15 @@ GameTest >> test014WhenTryingToAskPositionOfANotPlayingPersonItRaisesError [
 	TestUtils
 		should: [ aGame ship: aShip isIn: 7 ]
 		raiseWith: 'There is no ship with ID: 3.'
+"
+
+	self assert: true
 ]
 
 { #category : 'tests' }
 GameTest >> test018WhenThePlayerThrowsItsShipMovesForwardWithMoreThanOneDie [
 
-	| aGame dice aGoalMark aShip |
+	| aGame dice aGoalMark positions expectedPositions |
 	"aShipName := 'Pato'. DEPRECATED
 	aListOfNames := { 'Pato'. 'Mati' }. DEPRECATED"
 	aGoalMark := 12.
@@ -136,9 +145,13 @@ GameTest >> test018WhenThePlayerThrowsItsShipMovesForwardWithMoreThanOneDie [
 
 	aGame nextPlayerPlays.
 
-	aShip := aShipListTemplate at: 1.
+	positions := '
+	' join: aGame retrievePositions.
 
-	self assert: (aGame ship: aShip isIn: 9)
+	expectedPositions := 'Ship ID: 1, Position: 9.
+	Ship ID: 2, Position: 1.'.
+
+	self assert: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -164,7 +177,7 @@ GameTest >> test019WhenTheGameIsFinishedWeCanKnowThePositionOfShips [
 { #category : 'tests' }
 GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 
-	| aGame aDie aGoalMark aWormhole aShip |
+	| aGame aDie aGoalMark aWormhole positions expectedPositions |
 	aGoalMark := 12.
 	aDie := LoadedDie createWith: 5.
 	aWormhole := Wormhole from: 6 to: 10.
@@ -176,6 +189,11 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 
 	aGame nextPlayerPlays.
 
-	aShip := aShipListTemplate at: 1.
-	self assert: (aGame ship: aShip isIn: 10)
+	positions := '
+	' join: aGame retrievePositions.
+
+	expectedPositions := 'Ship ID: 1, Position: 10.
+	Ship ID: 2, Position: 1.'.
+
+	self assert: positions equals: expectedPositions
 ]
