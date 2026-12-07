@@ -95,6 +95,5 @@ Ship >> positionLowerThan: aNumber [
 { #category : 'showing' }
 Ship >> retrievePosition [
 
-	^ 'Ship ID: ' , id asString , ', Position: ' , position asString
-	  , '.'
+	^ id -> position
 ]

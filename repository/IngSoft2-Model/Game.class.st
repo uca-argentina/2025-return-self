@@ -85,7 +85,8 @@ Game >> nextPlayerPlays [
 { #category : 'showing' }
 Game >> retrievePositions [
 
-	^ ships collect: [ :ship | ship retrievePosition ].
+	^ ships inject: Dictionary new into: [ :acc :ship |
+		  acc add: ship retrievePosition; yourself ]
 ]
 
 { #category : 'checking' }

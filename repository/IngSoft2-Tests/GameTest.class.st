@@ -45,11 +45,12 @@ GameTest >> test010WhenThePlayerThrowsItsShipMovesForward [
 
 	aGame nextPlayerPlays.
 
-	positions := '
-	' join: aGame retrievePositions.
+	positions := aGame retrievePositions.
 
-	expectedPositions := 'Ship ID: 1, Position: 7.
-	Ship ID: 2, Position: 1.'.
+	expectedPositions := Dictionary new
+		                     add: 1 -> 7;
+		                     add: 2 -> 1;
+		                     yourself.
 
 	self assert: positions equals: expectedPositions
 ]
@@ -69,7 +70,7 @@ GameTest >> test011WhenThePlayersShipIsInTheGoalMarkOrGreaterThenItWins [
 
 	aGame nextPlayerPlays.
 
-	aShip := aShipListTemplate at: 1.
+	aShip := aShipListTemplate first.
 
 	self assert: (aGame isWinner: aShip)
 ]
@@ -88,11 +89,12 @@ GameTest >> test012WhenTheGameIsPlayedAFullRoundAllPlayersShipsMoved [
 	"aShip := (aGame returnPlayerWithId: 1) ship.
 	anotherShip := (aGame returnPlayerWithId: 2) ship. DEPRECATED"
 
-	positions := '
-	' join: aGame retrievePositions.
+	positions := aGame retrievePositions.
 
-	expectedPositions := 'Ship ID: 1, Position: 7.
-	Ship ID: 2, Position: 7.'.
+	expectedPositions := Dictionary new
+		                     add: 1 -> 7;
+		                     add: 2 -> 7;
+		                     yourself.
 
 	self assert: positions equals: expectedPositions
 ]
@@ -145,11 +147,12 @@ GameTest >> test018WhenThePlayerThrowsItsShipMovesForwardWithMoreThanOneDie [
 
 	aGame nextPlayerPlays.
 
-	positions := '
-	' join: aGame retrievePositions.
+	positions := aGame retrievePositions.
 
-	expectedPositions := 'Ship ID: 1, Position: 9.
-	Ship ID: 2, Position: 1.'.
+	expectedPositions := Dictionary new
+		                     add: 1 -> 9;
+		                     add: 2 -> 1;
+		                     yourself.
 
 	self assert: positions equals: expectedPositions
 ]
@@ -166,11 +169,13 @@ GameTest >> test019WhenTheGameIsFinishedWeCanKnowThePositionOfShips [
 
 	self playFullGameIn: aGame.
 
-	positions := '
-	' join: aGame retrievePositions.
+	positions := aGame retrievePositions.
 
-	expectedPositions := 'Ship ID: 1, Position: 13.
-	Ship ID: 2, Position: 3.'.
+	expectedPositions := Dictionary new
+		                     add: 1 -> 13;
+		                     add: 2 -> 3;
+		                     yourself.
+		
 	self assert: positions equals: expectedPositions
 ]
 
@@ -189,11 +194,12 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 
 	aGame nextPlayerPlays.
 
-	positions := '
-	' join: aGame retrievePositions.
+	positions := aGame retrievePositions.
 
-	expectedPositions := 'Ship ID: 1, Position: 10.
-	Ship ID: 2, Position: 1.'.
+	expectedPositions := Dictionary new
+		                     add: 1 -> 10;
+		                     add: 2 -> 1;
+		                     yourself.
 
 	self assert: positions equals: expectedPositions
 ]
