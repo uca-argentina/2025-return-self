@@ -19,7 +19,7 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'deprecated' }
+{ #category : 'creation' }
 Game class >> createWith: aShipList and: aDie and: aNumberOfCells [
 
 	| shipIndex |
@@ -34,25 +34,27 @@ Game class >> createWith: aShipList and: aDie and: aNumberOfCells [
 ]
 
 { #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aWormhole [
+Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aPairOfEndpoints [
 
-	| shipIndex |
+	| shipIndex aWormhole |
 	shipIndex := 0.
-	self validate: aNumberOfCells.
+	aWormhole := (Wormhole with: aPairOfEndpoints).
+	self validate: aNumberOfCells and: aPairOfEndpoints asOrderedCollection sort.
 	^ self new
 		  initializeWith: aShipList asOrderedCollection deepCopy
 		  and: aDie
 		  and: aNumberOfCells
-		  and: aWormhole
+		  and: (Wormhole with: aPairOfEndpoints)
 		  and: 1
 ]
 
 { #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aWormhole and: aNumberOfLaps [
+Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aPairOfEndpoints and: aNumberOfLaps [
 
-	| shipIndex |
+	| shipIndex aWormhole |
 	shipIndex := 0.
-	self validate: aNumberOfCells.
+	aWormhole := (Wormhole with: aPairOfEndpoints).
+	self validate: aNumberOfCells and: aPairOfEndpoints asOrderedCollection sort.
 	^ self new
 		  initializeWith: aShipList asOrderedCollection deepCopy
 		  and: aDie
@@ -62,10 +64,20 @@ Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aWormhole
 ]
 
 { #category : 'validation' }
-Game class >> validate: aGoalMark [
+Game class >> validate: aNumberOfCells [
 
-	aGoalMark < 4 ifTrue: [
+	aNumberOfCells < 4 ifTrue: [
 		Error signal: 'The goal cant be nearer than 4 tiles.' ]
+]
+
+{ #category : 'validation' }
+Game class >> validate: aNumberOfCells and: aPairOfEndpoints [
+
+	aNumberOfCells < 4 ifTrue: [
+		Error signal: 'The goal cant be nearer than 4 tiles.' ].
+	((aPairOfEndpoints first between: 2 and: aNumberOfCells - 1) and:
+		 (aPairOfEndpoints last between: 2 and: aNumberOfCells - 1)) ifFalse: [
+		Error signal: 'Endpoints are out of bounds.' ]
 ]
 
 { #category : 'initialization' }
@@ -84,7 +96,7 @@ Game >> isWinner: aShip [
 
 	| shipToVerify |
 	shipToVerify := ships detect: [ :ship | ship equals: aShip ].
-	^ (shipToVerify positionLowerThan: cells) not
+	^ (shipToVerify positionLowerThan: laps * cells) not
 ]
 
 { #category : 'playing' }

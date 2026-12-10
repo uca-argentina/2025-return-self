@@ -77,3 +77,11 @@ WormholeTest >> test025DEPRECATED [
 
 	self assert: true
 ]
+
+{ #category : 'tests' }
+WormholeTest >> test028TryingToCreateAWormholeWithMoreThanTwoEndpointsItRaisesError [
+
+	TestUtils
+		should: [ Wormhole with: {1. 2. 3}]
+		raiseWith: 'A wormhole can only have two endpoints.'
+]

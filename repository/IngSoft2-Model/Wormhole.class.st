@@ -20,13 +20,40 @@ Wormhole class >> from: lowestEndpoint to: greatestEndpoint [
 ]
 
 { #category : 'validation' }
+Wormhole class >> validate: aPairOfEndpoints [
+
+	| lowestEndpoint greatestEndpoint |
+	aPairOfEndpoints size = 2 ifFalse: [
+		Error signal: 'A wormhole can only have two endpoints.' ].
+	lowestEndpoint := aPairOfEndpoints first.
+	greatestEndpoint := aPairOfEndpoints last.
+
+	greatestEndpoint <= lowestEndpoint ifTrue: [
+			Error signal:
+				'Greatest endpoint must be greater than lowest endpoint.' ].
+	lowestEndpoint < 2 ifTrue: [
+		Error signal: 'Lowest endpoint must be at least number 2.' ]
+]
+
+{ #category : 'validation' }
 Wormhole class >> validate: lowestEndpoint and: greatestEndpoint [
 
 	greatestEndpoint <= lowestEndpoint ifTrue: [
-		Error signal:
-			'Greatest endpoint must be greater than lowest endpoint.' ].
+			Error signal:
+				'Greatest endpoint must be greater than lowest endpoint.' ].
 	lowestEndpoint < 2 ifTrue: [
 		Error signal: 'Lowest endpoint must be at least number 2.' ]
+]
+
+{ #category : 'creation' }
+Wormhole class >> with: aPairOfEndpoints [
+
+	| orderedPairOfEndpoints |
+	orderedPairOfEndpoints := aPairOfEndpoints asOrderedCollection sort.
+	self validate: orderedPairOfEndpoints.
+	^ self new
+		  initializeWith: orderedPairOfEndpoints first
+		  and: orderedPairOfEndpoints last
 ]
 
 { #category : 'modifying' }

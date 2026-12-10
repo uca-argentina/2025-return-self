@@ -182,15 +182,16 @@ GameTest >> test019WhenTheGameIsFinishedWeCanKnowThePositionOfShips [
 { #category : 'tests' }
 GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 
-	| aGame aDie aGoalMark aWormhole positions expectedPositions |
+	| aGame aDie aGoalMark aPairOfEndpoints positions expectedPositions |
 	aGoalMark := 12.
 	aDie := LoadedDie createWith: 5.
-	aWormhole := Wormhole from: 6 to: 10.
+	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
+	aPairOfEndpoints := { 10. 6 }.
 	aGame := Game
 		         createWith: aShipListTemplate
 		         and: aDie
 		         and: aGoalMark
-		         and: aWormhole.
+		         and: aPairOfEndpoints.
 
 	aGame nextPlayerPlays.
 
@@ -205,23 +206,63 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 ]
 
 { #category : 'tests' }
-GameTest >> test027AGameIsCreatedWithTheNumberOfLapsNeededToWin [
+GameTest >> test027WhenTryingToCreateAGameWithAWormholeInTheLastCellItRaisesError [
 
-	| aGame aDie aNumberOfCells aNumberOfLaps aWormhole aShip |
+	| aDie aNumberOfCells aNumberOfLaps aPairOfEndpoints |
 	aNumberOfCells := 12.
 	aNumberOfLaps := 2.
 	aDie := LoadedDie createWith: 12.
-	aWormhole := Wormhole from: 6 to: 10.
+	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
+	aPairOfEndpoints := { 6. 12 }.
+TestUtils should: [Game
+		         createWith: aShipListTemplate
+		         and: aDie
+		         and: aNumberOfCells
+		         and: aPairOfEndpoints
+		         and: aNumberOfLaps] raiseWith: 'Endpoints are out of bounds.'
+]
+
+{ #category : 'tests' }
+GameTest >> test029AGameIsCreatedWithTheNumberOfLapsNeededToWin [
+
+	| aGame aDie aNumberOfCells aNumberOfLaps aPairOfEndpoints |
+	aNumberOfCells := 12.
+	aNumberOfLaps := 2.
+	aDie := LoadedDie createWith: 12.
+	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
+	aPairOfEndpoints := { 6. 10 }.
 	aGame := Game
 		         createWith: aShipListTemplate
 		         and: aDie
 		         and: aNumberOfCells
-		         and: aWormhole
+		         and: aPairOfEndpoints
 		         and: aNumberOfLaps.
 
 	aGame nextPlayerPlays.
 
+	self assert: (aGame stillPlaying)
+]
+
+{ #category : 'tests' }
+GameTest >> test030WhenAShipFinishesAllLapsFirstItWins [
+
+	| aGame aDie aNumberOfCells aNumberOfLaps aPairOfEndpoints aShip |
+	aNumberOfCells := 12.
+	aNumberOfLaps := 2.
+	aDie := LoadedDie createWith: 11.
+	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
+	aPairOfEndpoints := { 6. 10 }.
+	aGame := Game
+		         createWith: aShipListTemplate
+		         and: aDie
+		         and: aNumberOfCells
+		         and: aPairOfEndpoints
+		         and: aNumberOfLaps.
+
+	self playFullGameIn: aGame.
+
 	aShip := aShipListTemplate first.
 
-	self assert: (aGame stillPlaying)
+	self deny: (aGame stillPlaying).
+	self assert: (aGame isWinner: aShip)
 ]
