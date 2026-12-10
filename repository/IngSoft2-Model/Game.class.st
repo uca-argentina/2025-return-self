@@ -8,40 +8,57 @@ Class {
 	#name : 'Game',
 	#superclass : 'Object',
 	#instVars : [
-		'goalMark',
 		'die',
 		'ships',
 		'nextShipIndex',
-		'wormhole'
+		'wormhole',
+		'cells',
+		'laps'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
 { #category : 'deprecated' }
-Game class >> createWith: aShipList and: aDie and: aGoalMark [
+Game class >> createWith: aShipList and: aDie and: aNumberOfCells [
 
 	| shipIndex |
 	shipIndex := 0.
-	self validate: aGoalMark.
+	self validate: aNumberOfCells.
 	^ self new
 		  initializeWith: aShipList asOrderedCollection deepCopy
 		  and: aDie
-		  and: aGoalMark
+		  and: aNumberOfCells
 		  and: NoEffect new
+		  and: 1
 ]
 
 { #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aGoalMark and: aWormhole [
+Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aWormhole [
 
 	| shipIndex |
 	shipIndex := 0.
-	self validate: aGoalMark.
+	self validate: aNumberOfCells.
 	^ self new
 		  initializeWith: aShipList asOrderedCollection deepCopy
 		  and: aDie
-		  and: aGoalMark
+		  and: aNumberOfCells
 		  and: aWormhole
+		  and: 1
+]
+
+{ #category : 'creation' }
+Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aWormhole and: aNumberOfLaps [
+
+	| shipIndex |
+	shipIndex := 0.
+	self validate: aNumberOfCells.
+	^ self new
+		  initializeWith: aShipList asOrderedCollection deepCopy
+		  and: aDie
+		  and: aNumberOfCells
+		  and: aWormhole
+		  and: aNumberOfLaps
 ]
 
 { #category : 'validation' }
@@ -52,13 +69,14 @@ Game class >> validate: aGoalMark [
 ]
 
 { #category : 'initialization' }
-Game >> initializeWith: aShipList and: aDie and: aGoalMark and: aWormhole [
+Game >> initializeWith: aShipList and: aDie and: aNumberOfCells and: aWormhole and: aNumberOfLaps [
 
 	die := aDie.
-	goalMark := aGoalMark.
+	cells := aNumberOfCells.
 	ships := aShipList.
 	nextShipIndex := 0.
-	wormhole := aWormhole
+	wormhole := aWormhole.
+	laps := aNumberOfLaps
 ]
 
 { #category : 'testing' }
@@ -66,7 +84,7 @@ Game >> isWinner: aShip [
 
 	| shipToVerify |
 	shipToVerify := ships detect: [ :ship | ship equals: aShip ].
-	^ (shipToVerify positionLowerThan: goalMark) not
+	^ (shipToVerify positionLowerThan: cells) not
 ]
 
 { #category : 'playing' }
@@ -85,12 +103,14 @@ Game >> nextPlayerPlays [
 { #category : 'showing' }
 Game >> retrievePositions [
 
-	^ ships inject: Dictionary new into: [ :acc :ship |
-		  acc add: ship retrievePosition; yourself ]
+	^ ships inject: Dictionary new into: [ :accumulator :ship |
+			  accumulator
+				  add: ship retrievePosition;
+				  yourself ]
 ]
 
 { #category : 'checking' }
 Game >> stillPlaying [
 
-	^ ships allSatisfy: [ :ship | ship positionLowerThan: goalMark ]
+	^ ships allSatisfy: [ :ship | ship positionLowerThan: laps * cells ]
 ]

@@ -116,7 +116,7 @@ GameTest >> test013WhenTheGameIsPlayedUntilIsFinishedTheresAWinner [
 ]
 
 { #category : 'tests' }
-GameTest >> test014Deprecated [
+GameTest >> test014DEPRECATED [
 	" DEPRECATED
 	| aGame aDie aGoalMark aShip |
 	aGoalMark := 12.
@@ -202,4 +202,26 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 		                     yourself.
 
 	self assert: positions equals: expectedPositions
+]
+
+{ #category : 'tests' }
+GameTest >> test027AGameIsCreatedWithTheNumberOfLapsNeededToWin [
+
+	| aGame aDie aNumberOfCells aNumberOfLaps aWormhole aShip |
+	aNumberOfCells := 12.
+	aNumberOfLaps := 2.
+	aDie := LoadedDie createWith: 12.
+	aWormhole := Wormhole from: 6 to: 10.
+	aGame := Game
+		         createWith: aShipListTemplate
+		         and: aDie
+		         and: aNumberOfCells
+		         and: aWormhole
+		         and: aNumberOfLaps.
+
+	aGame nextPlayerPlays.
+
+	aShip := aShipListTemplate first.
+
+	self assert: (aGame stillPlaying)
 ]
