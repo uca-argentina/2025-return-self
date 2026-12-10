@@ -8,6 +8,17 @@ Class {
 	#package : 'IngSoft2-Tests'
 }
 
+{ #category : 'asserting' }
+GameTest >> assertPositions: actualPositions equals: expectedPositions [
+
+	expectedPositions keysAndValuesDo: [ :key :expectedPosition |
+			| actualPosition |
+			(actualPositions includesKey: key) ifFalse: [
+				Error signal: 'Falta la key: ' , key asString ].
+			actualPosition := actualPositions at: key.
+			self assert: (expectedPosition equals: actualPosition) ]
+]
+
 { #category : 'queries - testing' }
 GameTest >> playFullGameIn: aGame [
 
@@ -47,12 +58,16 @@ GameTest >> test010WhenThePlayerThrowsItsShipMovesForward [
 
 	positions := aGame retrievePositions.
 
-	expectedPositions := Dictionary new
+	"expectedPositions := Dictionary new
 		                     add: 1 -> 7;
 		                     add: 2 -> 1;
+		                     yourself." "DEPRECATED"
+	expectedPositions := Dictionary new
+		                     add: 1 -> (ShipPosition in: 1 and: 7);
+		                     add: 2 -> (ShipPosition in: 1 and: 1);
 		                     yourself.
 
-	self assert: positions equals: expectedPositions
+	self assertPositions: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -92,11 +107,11 @@ GameTest >> test012WhenTheGameIsPlayedAFullRoundAllPlayersShipsMoved [
 	positions := aGame retrievePositions.
 
 	expectedPositions := Dictionary new
-		                     add: 1 -> 7;
-		                     add: 2 -> 7;
+		                     add: 1 -> (ShipPosition in: 1 and: 7);
+		                     add: 2 -> (ShipPosition in: 1 and: 7);
 		                     yourself.
 
-	self assert: positions equals: expectedPositions
+	self assertPositions: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -150,33 +165,41 @@ GameTest >> test018WhenThePlayerThrowsItsShipMovesForwardWithMoreThanOneDie [
 	positions := aGame retrievePositions.
 
 	expectedPositions := Dictionary new
-		                     add: 1 -> 9;
-		                     add: 2 -> 1;
+		                     add: 1 -> (ShipPosition in: 1 and: 9);
+		                     add: 2 -> (ShipPosition in: 1 and: 1);
 		                     yourself.
 
-	self assert: positions equals: expectedPositions
+	self assertPositions: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
-GameTest >> test019WhenTheGameIsFinishedWeCanKnowThePositionOfShips [
+GameTest >> test019WeCanKnowThePositionOfShipsInAGame [
 
-	| aGame dice aGoalMark positions expectedPositions |
-	aGoalMark := 12.
+	| aGame dice aNumberOfCells positions expectedPositions |
+	aNumberOfCells := 12.
 	dice := LoadedSequenceOfThrows createWith: {
 			        (LoadedDie createWith: 6).
 			        (LoadedDie createWith: 2) }.
-	aGame := Game createWith: aShipListTemplate and: dice and: aGoalMark.
+	aGame := Game
+		         createWith: aShipListTemplate
+		         and: dice
+		         and: aNumberOfCells.
 
 	self playFullGameIn: aGame.
 
 	positions := aGame retrievePositions.
 
+	"expectedPositions := Dictionary new
+		                     add: 1 -> (ShipPosition in: 2 and: 1); DEPRECATED, if amount of laps is 1, this cant happen, it ends at 1, 12
+		                     add: 2 -> (ShipPosition in: 1 and: 3);
+		                     yourself."
+
 	expectedPositions := Dictionary new
-		                     add: 1 -> 13;
-		                     add: 2 -> 3;
+		                     add: 1 -> (ShipPosition in: 1 and: 12);
+		                     add: 2 -> (ShipPosition in: 1 and: 3);
 		                     yourself.
-		
-	self assert: positions equals: expectedPositions
+
+	self assertPositions: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -198,11 +221,11 @@ GameTest >> test026WhenAShipFallsIntoAWorholeInAGameItTravelsToTheOtherEnd [
 	positions := aGame retrievePositions.
 
 	expectedPositions := Dictionary new
-		                     add: 1 -> 10;
-		                     add: 2 -> 1;
+		                     add: 1 -> (ShipPosition in: 1 and: 10);
+		                     add: 2 -> (ShipPosition in: 1 and: 1);
 		                     yourself.
 
-	self assert: positions equals: expectedPositions
+	self assertPositions: positions equals: expectedPositions
 ]
 
 { #category : 'tests' }
@@ -265,4 +288,32 @@ GameTest >> test030WhenAShipFinishesAllLapsFirstItWins [
 
 	self deny: (aGame stillPlaying).
 	self assert: (aGame isWinner: aShip)
+]
+
+{ #category : 'tests' }
+GameTest >> test03XWhenAShipFallsIntoAWorholeInTheNextLapItStillTravelsToTheOtherEndInTheSameLap [
+
+	| aGame aDie aGoalMark aPairOfEndpoints positions expectedPositions |
+	aGoalMark := 12.
+	aDie := LoadedDie createWith: 5.
+	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
+	aPairOfEndpoints := { 10. 6 }.
+	aGame := Game
+		         createWith: aShipListTemplate
+		         and: aDie
+		         and: aGoalMark
+		         and: aPairOfEndpoints.
+
+	aGame nextPlayerPlays.
+
+	
+	
+	positions := aGame retrievePositions.
+
+	expectedPositions := Dictionary new
+		                     add: 1 -> 10;
+		                     add: 2 -> 1;
+		                     yourself.
+
+	self assert: positions equals: expectedPositions
 ]

@@ -2,7 +2,7 @@
 >>> Here I'll leave any notes or ideas for the future or for the structure, in other for other collaborators to read.
 
 - In order to test a full round playing correctly, I must refactor the code to make game able to receive a list of players names. This refactor means the game is no longer played by 1 player.
->>> FIRST SPRINT ORDERED BY MY BROTHER IS FINISHED <<<
+
 "
 Class {
 	#name : 'Game',
@@ -99,6 +99,22 @@ Game >> isWinner: aShip [
 	^ (shipToVerify positionLowerThan: laps * cells) not
 ]
 
+{ #category : 'accessing' }
+Game >> locationOf: aShip [
+
+	| amountOfCellsAdvanced shipPosition aLap aCellNumber |
+	amountOfCellsAdvanced := aShip retrievePosition value.
+	aLap := amountOfCellsAdvanced - 1 // cells + 1.
+	aLap > laps
+		ifTrue: [
+				shipPosition := ShipPosition in: laps and: cells.
+				^ aShip retrievePosition key -> shipPosition ]
+		ifFalse: [
+				aCellNumber := amountOfCellsAdvanced - 1 \\ cells + 1.
+				shipPosition := ShipPosition in: aLap and: aCellNumber.
+				^ aShip retrievePosition key -> shipPosition ]
+]
+
 { #category : 'playing' }
 Game >> nextPlayerPlays [
 
@@ -117,7 +133,7 @@ Game >> retrievePositions [
 
 	^ ships inject: Dictionary new into: [ :accumulator :ship |
 			  accumulator
-				  add: ship retrievePosition;
+				  add: (self locationOf: ship);
 				  yourself ]
 ]
 
