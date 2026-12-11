@@ -56,7 +56,7 @@ Wormhole class >> with: aPairOfEndpoints [
 		  and: orderedPairOfEndpoints last
 ]
 
-{ #category : 'modifying' }
+{ #category : 'deprecated' }
 Wormhole >> applyEffectOn: aShip [
 
 	| delta |
@@ -70,6 +70,25 @@ Wormhole >> applyEffectOn: aShip [
 ]
 
 { #category : 'events-triggering' }
+Wormhole >> applyEffectOn: aShip at: aCellNumber [
+
+	| delta |
+	(self checkTriggersAt: aCellNumber) ifFalse: [ ^ aShip ].
+
+	delta := greatEndpoint - lowEndpoint.
+
+	^ aCellNumber = lowEndpoint
+		  ifTrue: [ aShip moveForward: delta ]
+		  ifFalse: [ aShip moveBackwards: delta ]
+]
+
+{ #category : 'events-triggering' }
+Wormhole >> checkTriggersAt: aCellNumber [
+
+	^ aCellNumber = lowEndpoint or: aCellNumber = greatEndpoint
+]
+
+{ #category : 'deprecated' }
 Wormhole >> checkTriggersBy: aShip [
 
 	^ (aShip isIn: lowEndpoint) or: (aShip isIn: greatEndpoint)

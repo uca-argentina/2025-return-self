@@ -80,6 +80,14 @@ Game class >> validate: aNumberOfCells and: aPairOfEndpoints [
 		Error signal: 'Endpoints are out of bounds.' ]
 ]
 
+{ #category : 'accessing' }
+Game >> cellOf: aShip [
+
+	| amountOfCellsAdvanced |
+	amountOfCellsAdvanced := aShip retrievePosition value.
+	^ amountOfCellsAdvanced - 1 \\ cells + 1
+]
+
 { #category : 'initialization' }
 Game >> initializeWith: aShipList and: aDie and: aNumberOfCells and: aWormhole and: aNumberOfLaps [
 
@@ -100,18 +108,24 @@ Game >> isWinner: aShip [
 ]
 
 { #category : 'accessing' }
+Game >> lapOf: aShip [
+
+	| amountOfCellsAdvanced |
+	amountOfCellsAdvanced := aShip retrievePosition value.
+	^ amountOfCellsAdvanced - 1 // cells + 1
+]
+
+{ #category : 'accessing' }
 Game >> locationOf: aShip [
 
-	| amountOfCellsAdvanced shipPosition aLap aCellNumber |
-	amountOfCellsAdvanced := aShip retrievePosition value.
-	aLap := amountOfCellsAdvanced - 1 // cells + 1.
+	| shipPosition aLap |
+	aLap := self lapOf: aShip.
 	aLap > laps
 		ifTrue: [
 				shipPosition := ShipPosition in: laps and: cells.
 				^ aShip retrievePosition key -> shipPosition ]
 		ifFalse: [
-				aCellNumber := amountOfCellsAdvanced - 1 \\ cells + 1.
-				shipPosition := ShipPosition in: aLap and: aCellNumber.
+				shipPosition := ShipPosition in: aLap and: (self cellOf: aShip).
 				^ aShip retrievePosition key -> shipPosition ]
 ]
 
@@ -124,7 +138,7 @@ Game >> nextPlayerPlays [
 	nextShipIndex := nextShipIndex \\ ships size + 1.
 	currentShip := ships at: nextShipIndex.
 	currentShip := currentShip moveForward: die throw.
-	currentShip := wormhole applyEffectOn: currentShip.
+	currentShip := wormhole applyEffectOn: currentShip at: (self cellOf: currentShip).
 	ships at: nextShipIndex put: currentShip
 ]
 

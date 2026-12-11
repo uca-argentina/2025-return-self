@@ -8,8 +8,14 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'modifying' }
+{ #category : 'deprecated' }
 NoEffect >> applyEffectOn: aShip [
+
+	^ aShip
+]
+
+{ #category : 'modifying' }
+NoEffect >> applyEffectOn: aShip at: aCellNumber [
 
 	^ aShip
 ]

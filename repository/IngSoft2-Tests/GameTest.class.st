@@ -291,29 +291,34 @@ GameTest >> test030WhenAShipFinishesAllLapsFirstItWins [
 ]
 
 { #category : 'tests' }
-GameTest >> test03XWhenAShipFallsIntoAWorholeInTheNextLapItStillTravelsToTheOtherEndInTheSameLap [
+GameTest >> test031WhenAShipFallsIntoAWorholeInTheNextLapItStillTravelsToTheOtherEndInTheSameLap [
 
-	| aGame aDie aGoalMark aPairOfEndpoints positions expectedPositions |
-	aGoalMark := 12.
-	aDie := LoadedDie createWith: 5.
+	| aGame dice aNumberOfCells aNumberOfLaps aPairOfEndpoints positions expectedPositions |
+	aNumberOfCells := 12.
+	aNumberOfLaps := 2.
+	dice := LoadedSequenceOfThrows createWith: {
+			        (LoadedDie createWith: 5).
+			        (LoadedDie createWith: 1).
+			        (LoadedDie createWith: 8) }.
 	"aWormhole := Wormhole from: 6 to: 10." "DEPRECATED, now Game creates Wormhole internally"
 	aPairOfEndpoints := { 10. 6 }.
 	aGame := Game
 		         createWith: aShipListTemplate
-		         and: aDie
-		         and: aGoalMark
-		         and: aPairOfEndpoints.
+		         and: dice
+		         and: aNumberOfCells
+		         and: aPairOfEndpoints
+		         and: aNumberOfLaps.
 
 	aGame nextPlayerPlays.
+	aGame nextPlayerPlays.
+	aGame nextPlayerPlays.
 
-	
-	
 	positions := aGame retrievePositions.
 
 	expectedPositions := Dictionary new
-		                     add: 1 -> 10;
-		                     add: 2 -> 1;
+		                     add: 1 -> (ShipPosition in: 2 and: 10);
+		                     add: 2 -> (ShipPosition in: 1 and: 2);
 		                     yourself.
 
-	self assert: positions equals: expectedPositions
+	self assertPositions: positions equals: expectedPositions
 ]
