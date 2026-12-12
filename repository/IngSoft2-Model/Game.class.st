@@ -8,94 +8,44 @@ Class {
 	#name : 'Game',
 	#superclass : 'Object',
 	#instVars : [
-		'die',
 		'ships',
 		'nextShipIndex',
 		'wormhole',
 		'cells',
-		'laps'
+		'laps',
+		'dice',
+		'board'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
 { #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aNumberOfCells [
+Game class >> createWith: aShipList and: dice and: lapsToWin and: aBoard [
 
 	| shipIndex |
 	shipIndex := 0.
-	self validate: aNumberOfCells.
+	self validate: lapsToWin.
 	^ self new
 		  initializeWith: aShipList asOrderedCollection deepCopy
-		  and: aDie
-		  and: aNumberOfCells
-		  and: NoEffect new
-		  and: 1
-]
-
-{ #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aPairOfEndpoints [
-
-	| shipIndex aWormhole |
-	shipIndex := 0.
-	aWormhole := (Wormhole with: aPairOfEndpoints).
-	self validate: aNumberOfCells and: aPairOfEndpoints asOrderedCollection sort.
-	^ self new
-		  initializeWith: aShipList asOrderedCollection deepCopy
-		  and: aDie
-		  and: aNumberOfCells
-		  and: (Wormhole with: aPairOfEndpoints)
-		  and: 1
-]
-
-{ #category : 'creation' }
-Game class >> createWith: aShipList and: aDie and: aNumberOfCells and: aPairOfEndpoints and: aNumberOfLaps [
-
-	| shipIndex aWormhole |
-	shipIndex := 0.
-	aWormhole := (Wormhole with: aPairOfEndpoints).
-	self validate: aNumberOfCells and: aPairOfEndpoints asOrderedCollection sort.
-	^ self new
-		  initializeWith: aShipList asOrderedCollection deepCopy
-		  and: aDie
-		  and: aNumberOfCells
-		  and: aWormhole
-		  and: aNumberOfLaps
+		  and: dice
+		  and: lapsToWin
+		  and: aBoard
 ]
 
 { #category : 'validation' }
-Game class >> validate: aNumberOfCells [
+Game class >> validate: lapsToWin [
 
-	aNumberOfCells < 4 ifTrue: [
-		Error signal: 'The goal cant be nearer than 4 tiles.' ]
-]
-
-{ #category : 'validation' }
-Game class >> validate: aNumberOfCells and: aPairOfEndpoints [
-
-	aNumberOfCells < 4 ifTrue: [
-		Error signal: 'The goal cant be nearer than 4 tiles.' ].
-	((aPairOfEndpoints first between: 2 and: aNumberOfCells - 1) and:
-		 (aPairOfEndpoints last between: 2 and: aNumberOfCells - 1)) ifFalse: [
-		Error signal: 'Endpoints are out of bounds.' ]
-]
-
-{ #category : 'accessing' }
-Game >> cellOf: aShip [
-
-	| amountOfCellsAdvanced |
-	amountOfCellsAdvanced := aShip retrievePosition value.
-	^ amountOfCellsAdvanced - 1 \\ cells + 1
+	lapsToWin < 1 ifTrue: [ Error signal: 'Laps have to be more than 0' ]
 ]
 
 { #category : 'initialization' }
-Game >> initializeWith: aShipList and: aDie and: aNumberOfCells and: aWormhole and: aNumberOfLaps [
+Game >> initializeWith: aShipList and: aSetOfDice and: aNumberOfLaps and: aBoard [
 
-	die := aDie.
-	cells := aNumberOfCells.
+	dice := aSetOfDice.
 	ships := aShipList.
 	nextShipIndex := 0.
-	wormhole := aWormhole.
+	board := aBoard.
 	laps := aNumberOfLaps
 ]
 
@@ -107,28 +57,6 @@ Game >> isWinner: aShip [
 	^ (shipToVerify positionLowerThan: laps * cells) not
 ]
 
-{ #category : 'accessing' }
-Game >> lapOf: aShip [
-
-	| amountOfCellsAdvanced |
-	amountOfCellsAdvanced := aShip retrievePosition value.
-	^ amountOfCellsAdvanced - 1 // cells + 1
-]
-
-{ #category : 'accessing' }
-Game >> locationOf: aShip [
-
-	| shipPosition aLap |
-	aLap := self lapOf: aShip.
-	aLap > laps
-		ifTrue: [
-				shipPosition := ShipPosition in: laps and: cells.
-				^ aShip retrievePosition key -> shipPosition ]
-		ifFalse: [
-				shipPosition := ShipPosition in: aLap and: (self cellOf: aShip).
-				^ aShip retrievePosition key -> shipPosition ]
-]
-
 { #category : 'playing' }
 Game >> nextPlayerPlays [
 
@@ -137,7 +65,7 @@ Game >> nextPlayerPlays [
 
 	nextShipIndex := nextShipIndex \\ ships size + 1.
 	currentShip := ships at: nextShipIndex.
-	currentShip := currentShip moveForward: die throw.
+	currentShip := currentShip moveForward: dice throw.
 	currentShip := wormhole applyEffectOn: currentShip at: (self cellOf: currentShip).
 	ships at: nextShipIndex put: currentShip
 ]
