@@ -4,6 +4,10 @@ Object made to extract the amount of responsibilities handled by Game, in order 
 Class {
 	#name : 'Board',
 	#superclass : 'Object',
+	#instVars : [
+		'cells',
+		'wormhole'
+	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
@@ -29,12 +33,33 @@ Board class >> validate: aNumberOfCells and: aPairOfEndpoints [
 		ifFalse: [ Error signal: 'Endpoints are out of bounds.' ]
 ]
 
+{ #category : 'deprecated' }
+Board >> applyEffectOn: aShip [
+
+	| cellOfShip modifiedShip |
+	cellOfShip := self cellOf: aShip.
+	(wormhole checkTriggersAt: cellOfShip) ifFalse: [ ^ aShip ].
+	modifiedShip := wormhole applyEffectOn: aShip at: cellOfShip
+]
+
 { #category : 'accessing' }
 Board >> cellOf: aShip [
 
 	| amountOfCellsAdvanced |
 	amountOfCellsAdvanced := aShip retrievePosition value.
 	^ amountOfCellsAdvanced - 1 \\ cells + 1
+]
+
+{ #category : 'calculating' }
+Board >> cellsInLaps: aNumberOfLaps [
+    ^ aNumberOfLaps * cells
+]
+
+{ #category : 'initialization' }
+Board >> initializeWith: cellsPerLap and: aWormhole [
+
+	cells := cellsPerLap.
+	wormhole := aWormhole
 ]
 
 { #category : 'accessing' }

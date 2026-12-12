@@ -3,18 +3,12 @@ An effect that serves as a Null Object Pattern, to previous tests where Wormhole
 "
 Class {
 	#name : 'NoEffect',
-	#superclass : 'Object',
+	#superclass : 'Effect',
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'deprecated' }
-NoEffect >> applyEffectOn: aShip [
-
-	^ aShip
-]
-
-{ #category : 'modifying' }
+{ #category : 'events-triggering' }
 NoEffect >> applyEffectOn: aShip at: aCellNumber [
 
 	^ aShip

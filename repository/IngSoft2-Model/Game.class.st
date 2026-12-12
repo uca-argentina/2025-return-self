@@ -10,8 +10,6 @@ Class {
 	#instVars : [
 		'ships',
 		'nextShipIndex',
-		'wormhole',
-		'cells',
 		'laps',
 		'dice',
 		'board'
@@ -54,7 +52,7 @@ Game >> isWinner: aShip [
 
 	| shipToVerify |
 	shipToVerify := ships detect: [ :ship | ship equals: aShip ].
-	^ (shipToVerify positionLowerThan: laps * cells) not
+	^ (shipToVerify positionLowerThan: (board cellsInLaps: laps)) not
 ]
 
 { #category : 'playing' }
@@ -66,7 +64,7 @@ Game >> nextPlayerPlays [
 	nextShipIndex := nextShipIndex \\ ships size + 1.
 	currentShip := ships at: nextShipIndex.
 	currentShip := currentShip moveForward: dice throw.
-	currentShip := wormhole applyEffectOn: currentShip at: (self cellOf: currentShip).
+	currentShip := board applyEffectOn: currentShip.
 	ships at: nextShipIndex put: currentShip
 ]
 
@@ -82,5 +80,6 @@ Game >> retrievePositions [
 { #category : 'checking' }
 Game >> stillPlaying [
 
-	^ ships allSatisfy: [ :ship | ship positionLowerThan: laps * cells ]
+	^ ships allSatisfy: [ :ship |
+		  ship positionLowerThan: (board cellsInLaps: laps) ]
 ]

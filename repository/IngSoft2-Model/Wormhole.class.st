@@ -3,7 +3,7 @@ An effect that makes the ship teleport to another position.
 "
 Class {
 	#name : 'Wormhole',
-	#superclass : 'Object',
+	#superclass : 'Effect',
 	#instVars : [
 		'lowEndpoint',
 		'greatEndpoint'
@@ -56,24 +56,10 @@ Wormhole class >> with: aPairOfEndpoints [
 		  and: orderedPairOfEndpoints last
 ]
 
-{ #category : 'deprecated' }
-Wormhole >> applyEffectOn: aShip [
-
-	| delta |
-	(self checkTriggersBy: aShip) ifFalse: [ ^ aShip ].
-
-	delta := greatEndpoint - lowEndpoint.
-
-	^ (aShip isIn: lowEndpoint)
-		  ifTrue: [ aShip moveForward: delta ]
-		  ifFalse: [ aShip moveBackwards: delta ]
-]
-
 { #category : 'events-triggering' }
 Wormhole >> applyEffectOn: aShip at: aCellNumber [
 
 	| delta |
-	(self checkTriggersAt: aCellNumber) ifFalse: [ ^ aShip ].
 
 	delta := greatEndpoint - lowEndpoint.
 
@@ -82,16 +68,10 @@ Wormhole >> applyEffectOn: aShip at: aCellNumber [
 		  ifFalse: [ aShip moveBackwards: delta ]
 ]
 
-{ #category : 'events-triggering' }
+{ #category : 'accessing' }
 Wormhole >> checkTriggersAt: aCellNumber [
 
 	^ aCellNumber = lowEndpoint or: aCellNumber = greatEndpoint
-]
-
-{ #category : 'deprecated' }
-Wormhole >> checkTriggersBy: aShip [
-
-	^ (aShip isIn: lowEndpoint) or: (aShip isIn: greatEndpoint)
 ]
 
 { #category : 'initialization' }
