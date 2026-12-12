@@ -60,7 +60,7 @@ Wormhole class >> with: aPairOfEndpoints [
 Wormhole >> applyEffectOn: aShip at: aCellNumber [
 
 	| delta |
-
+	(self checkTriggersAt: aCellNumber) ifFalse: [ ^ aShip ].
 	delta := greatEndpoint - lowEndpoint.
 
 	^ aCellNumber = lowEndpoint

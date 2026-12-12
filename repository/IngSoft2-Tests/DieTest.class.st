@@ -13,7 +13,7 @@ DieTest >> test001WhenThrowingADieItReturnsARandomNumberBetween1AndTheGreaterFac
 	1 to: 20 do: [ :x | self assert: (aDie throw between: 1 and: 6) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 DieTest >> test002WhenTryingToCreateADieWithFacesLowerThan4ItRaisesAnError [
 
 	TestUtils
@@ -29,7 +29,7 @@ DieTest >> test003WhenThrowingALoeadedDieItReturnsTheIndicatedNumber [
 	1 to: 20 do: [ :x | self assert: aDie throw equals: 4 ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 DieTest >> test004WhenTryingToCreateALoadedDieWithAThrowLowerThan1ItRaisesAnError [
 
 	TestUtils
@@ -37,7 +37,7 @@ DieTest >> test004WhenTryingToCreateALoadedDieWithAThrowLowerThan1ItRaisesAnErro
 		raiseWith: 'The die cannot throw a number lower than 1.'
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 DieTest >> test020TryingToCreateALoadedSequenceOfThrowsWithoutAnyThrowRaisesError [
 
 	TestUtils

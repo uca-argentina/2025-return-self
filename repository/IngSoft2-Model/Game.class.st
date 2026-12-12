@@ -19,6 +19,18 @@ Class {
 }
 
 { #category : 'creation' }
+Game class >> createWith: aShipList and: dice and: aBoard [
+
+	| shipIndex |
+	shipIndex := 0.
+	^ self new
+		  initializeWith: aShipList asOrderedCollection deepCopy
+		  and: dice
+		  and: 1
+		  and: aBoard
+]
+
+{ #category : 'creation' }
 Game class >> createWith: aShipList and: dice and: lapsToWin and: aBoard [
 
 	| shipIndex |
@@ -72,9 +84,13 @@ Game >> nextPlayerPlays [
 Game >> retrievePositions [
 
 	^ ships inject: Dictionary new into: [ :accumulator :ship |
-			  accumulator
-				  add: (self locationOf: ship);
-				  yourself ]
+        | real |
+        real := board locationOf: ship.
+        accumulator
+            add: (real lap > laps
+                    ifTrue: [ ship retrievePosition key -> (board endOfLap: laps) ]
+                    ifFalse: [ ship retrievePosition key -> real ]);
+            yourself ]
 ]
 
 { #category : 'checking' }

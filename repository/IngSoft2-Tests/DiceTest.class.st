@@ -5,7 +5,7 @@ Class {
 	#package : 'IngSoft2-Tests'
 }
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 DiceTest >> test015WhenTryingToCreateAnEmptySetOfDiceItRaisesError [
 TestUtils
 		should: [ Dice createWith: {} ]

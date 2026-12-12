@@ -5,12 +5,12 @@ Class {
 	#package : 'IngSoft2-Tests'
 }
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 ShipTest >> test005WhenTryingToCreateAShipWithAPositionLowerThan1ItRaisesError [
 
 	TestUtils
 		should: [ Ship createWith: 1 and: 0 ]
-		raiseWith: 'Position must be greater than 1.'
+		raiseWith: 'Position must be greater or equal to 1.'
 ]
 
 { #category : 'tests' }
@@ -23,7 +23,7 @@ ShipTest >> test006WhenTellingTheShipToMoveForwardItChangesItsPosition [
 	self assert: (aShip isIn: 7)
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 ShipTest >> test007WhenTryingToCreateAShipWithIdLowerThanOneItRaisesError [
 
 	TestUtils

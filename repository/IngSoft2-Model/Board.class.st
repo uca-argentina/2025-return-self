@@ -13,6 +13,13 @@ Class {
 }
 
 { #category : 'creation' }
+Board class >> createWith: cellsPerLap [
+
+	self validate: cellsPerLap.
+	^ self new initializeWith: cellsPerLap and: NoEffect new
+]
+
+{ #category : 'creation' }
 Board class >> createWith: cellsPerLap and: aPairOfEndpoints [
 
 	| aWormhole |
@@ -24,25 +31,28 @@ Board class >> createWith: cellsPerLap and: aPairOfEndpoints [
 ]
 
 { #category : 'validation' }
-Board class >> validate: aNumberOfCells and: aPairOfEndpoints [
+Board class >> validate: aNumberOfCells [
 
 	aNumberOfCells < 4 ifTrue: [
-		Error signal: 'The goal cant be nearer than 4 tiles.' ].
+		Error signal: 'The goal cant be less than 4 tiles.' ]
+]
+
+{ #category : 'validation' }
+Board class >> validate: aNumberOfCells and: aPairOfEndpoints [
+
+	self validate: aNumberOfCells.
 	((aPairOfEndpoints first between: 2 and: aNumberOfCells - 1) and:
 		 (aPairOfEndpoints last between: 2 and: aNumberOfCells - 1))
 		ifFalse: [ Error signal: 'Endpoints are out of bounds.' ]
 ]
 
-{ #category : 'deprecated' }
+{ #category : 'events-triggering' }
 Board >> applyEffectOn: aShip [
 
-	| cellOfShip modifiedShip |
-	cellOfShip := self cellOf: aShip.
-	(wormhole checkTriggersAt: cellOfShip) ifFalse: [ ^ aShip ].
-	modifiedShip := wormhole applyEffectOn: aShip at: cellOfShip
+	^ wormhole applyEffectOn: aShip at: (self cellOf: aShip)
 ]
 
-{ #category : 'accessing' }
+{ #category : 'calculating' }
 Board >> cellOf: aShip [
 
 	| amountOfCellsAdvanced |
@@ -55,6 +65,12 @@ Board >> cellsInLaps: aNumberOfLaps [
     ^ aNumberOfLaps * cells
 ]
 
+{ #category : 'positioning' }
+Board >> endOfLap: aNumberOfLaps [
+
+	^ ShipPosition in: aNumberOfLaps and: cells
+]
+
 { #category : 'initialization' }
 Board >> initializeWith: cellsPerLap and: aWormhole [
 
@@ -62,7 +78,7 @@ Board >> initializeWith: cellsPerLap and: aWormhole [
 	wormhole := aWormhole
 ]
 
-{ #category : 'accessing' }
+{ #category : 'calculating' }
 Board >> lapOf: aShip [
 
 	| amountOfCellsAdvanced |
@@ -70,16 +86,8 @@ Board >> lapOf: aShip [
 	^ amountOfCellsAdvanced - 1 // cells + 1
 ]
 
-{ #category : 'accessing' }
+{ #category : 'positioning' }
 Board >> locationOf: aShip [
 
-	| shipPosition aLap |
-	aLap := self lapOf: aShip.
-	aLap > laps
-		ifTrue: [
-				shipPosition := ShipPosition in: laps and: cells.
-				^ aShip retrievePosition key -> shipPosition ]
-		ifFalse: [
-				shipPosition := ShipPosition in: aLap and: (self cellOf: aShip).
-				^ aShip retrievePosition key -> shipPosition ]
+	^ ShipPosition in: (self lapOf: aShip) and: (self cellOf: aShip)
 ]

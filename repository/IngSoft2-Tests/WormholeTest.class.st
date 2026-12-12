@@ -12,13 +12,15 @@ WormholeTest >> test021WhenAShipStepsIntoAWormholesLowEndpointItTravelsToTheGrea
 	aShip := Ship createWith: 1.
 	aWormhole := Wormhole from: 2 to: 10.
 
-	aShip := aWormhole applyEffectOn: aShip.
+	"aShip := aWormhole applyEffectOn: aShip. DEPRECATED"
+	aShip := aWormhole applyEffectOn: aShip at: 1.
 
 	firstAnswer := aShip isIn: 1.
 
 	aShip := aShip moveForward: 1.
-	aShip := aWormhole applyEffectOn: aShip.
-
+	"aShip := aWormhole applyEffectOn: aShip. DEPRECATED"
+	aShip := aWormhole applyEffectOn: aShip at: 2.
+	
 	secondAnswer := aShip isIn: 2.
 	thirdAnswer := aShip isIn: 10.
 
@@ -34,12 +36,14 @@ WormholeTest >> test022WhenAShipStepsIntoAWormholesGreatEndpointItTravelsToTheLo
 	aShip := Ship createWith: 1.
 	aWormhole := Wormhole from: 2 to: 10.
 
-	aShip := aWormhole applyEffectOn: aShip.
+	"aShip := aWormhole applyEffectOn: aShip. DEPRECATED"
+	aShip := aWormhole applyEffectOn: aShip at: 1.
 
 	firstAnswer := aShip isIn: 1.
 
 	aShip := aShip moveForward: 9.
-	aShip := aWormhole applyEffectOn: aShip.
+	"aShip := aWormhole applyEffectOn: aShip. DEPRECATED"
+	aShip := aWormhole applyEffectOn: aShip at: 10.
 
 	secondAnswer := aShip isIn: 2.
 	thirdAnswer := aShip isIn: 10.
@@ -49,7 +53,7 @@ WormholeTest >> test022WhenAShipStepsIntoAWormholesGreatEndpointItTravelsToTheLo
 	self deny: thirdAnswer
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 WormholeTest >> test023TryingToCreateAWormholeWithLowestEndpointLowerThan2RaisesError [
 
 	TestUtils
@@ -57,7 +61,7 @@ WormholeTest >> test023TryingToCreateAWormholeWithLowestEndpointLowerThan2Raises
 		raiseWith: 'Lowest endpoint must be at least number 2.'
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 WormholeTest >> test024TryingToCreateAWormholeWithGreatEndpointLowerThanLowEndpointRaisesError [
 
 	TestUtils
@@ -65,7 +69,7 @@ WormholeTest >> test024TryingToCreateAWormholeWithGreatEndpointLowerThanLowEndpo
 		raiseWith: 'Greatest endpoint must be greater than lowest endpoint.'
 ]
 
-{ #category : 'tests' }
+{ #category : 'deprecated' }
 WormholeTest >> test025DEPRECATED [
 	"If greatest endpoint cant be lower or equal than lowest endpoint, then this test doesnt make sense"
 
@@ -78,7 +82,7 @@ WormholeTest >> test025DEPRECATED [
 	self assert: true
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 WormholeTest >> test028TryingToCreateAWormholeWithMoreThanTwoEndpointsItRaisesError [
 
 	TestUtils

@@ -37,7 +37,7 @@ Ship class >> validateId: anId [
 Ship class >> validatePosition: aPosition [
 
 	aPosition < 1 ifTrue: [
-		Error signal: 'Position must be greater than 1.' ]
+		Error signal: 'Position must be greater or equal to 1.' ]
 ]
 
 { #category : 'comparing' }
