@@ -71,7 +71,7 @@ Game >> isWinner: aShip [
 Game >> nextPlayerPlays [
 
 	| currentShip |
-	self stillPlaying ifFalse: [  ].
+	self stillPlaying ifFalse: [ Error signal: 'Game is already over.' ].
 
 	nextShipIndex := nextShipIndex \\ ships size + 1.
 	currentShip := ships at: nextShipIndex.

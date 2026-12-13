@@ -5,7 +5,7 @@ Class {
 	#package : 'IngSoft2-Tests'
 }
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 ShipPositionTest >> test039WhenTryingToCreateAShipPositionWithLapLowerThanOneItRaisesError [
 
 	TestUtils
@@ -13,7 +13,7 @@ ShipPositionTest >> test039WhenTryingToCreateAShipPositionWithLapLowerThanOneItR
 		raiseWith: 'Ship cant be in less than first lap.'
 ]
 
-{ #category : 'tests' }
+{ #category : 'tests - instance creation' }
 ShipPositionTest >> test040WhenTryingToCreateAShipPositionWithCellLowerThanOneItRaisesError [
 
 	TestUtils

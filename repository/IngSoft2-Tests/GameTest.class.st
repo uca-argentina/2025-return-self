@@ -390,3 +390,19 @@ GameTest >> test041WeCanKnowTheRankingOfShipsInAGame [
 
 	self assert: positions equals: expectedPositions
 ]
+
+{ #category : 'tests' }
+GameTest >> test048WhenTryingToPlayNextTurnInAFinishedGameItRaisesError [
+
+	| aGame aDie aGoalMark aBoard |
+	aGoalMark := 5.
+	aDie := LoadedDie createWith: 6.
+	aBoard := Board createWith: aGoalMark.
+	aGame := Game createWith: aShipListTemplate and: aDie and: aBoard.
+
+	aGame nextPlayerPlays.
+
+	TestUtils
+		should: [ aGame nextPlayerPlays ]
+		raiseWith: 'Game is already over.'
+]
