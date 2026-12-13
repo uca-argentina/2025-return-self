@@ -368,3 +368,25 @@ GameTest >> test033WhenTryingToCreateAGameWithLessThanOneLapsItRaisesError [
 					and: aBoard ]
 		raiseWith: 'Laps have to be more than 0'
 ]
+
+{ #category : 'tests' }
+GameTest >> test041WeCanKnowTheRankingOfShipsInAGame [
+
+	| aGame dice aNumberOfCells positions expectedPositions aBoard |
+	aNumberOfCells := 12.
+	dice := LoadedSequenceOfThrows createWith: {
+			        (LoadedDie createWith: 2).
+			        (LoadedDie createWith: 6) }.
+
+	aBoard := Board createWith: aNumberOfCells.
+	aGame := Game createWith: aShipListTemplate and: dice and: aBoard.
+
+
+	self playFullGameIn: aGame.
+
+	positions := aGame rankingPositions.
+
+	expectedPositions := { 2. 1 } asOrderedCollection.
+
+	self assert: positions equals: expectedPositions
+]

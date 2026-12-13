@@ -30,3 +30,13 @@ ShipTest >> test007WhenTryingToCreateAShipWithIdLowerThanOneItRaisesError [
 		should: [ Ship createWith: 0 ]
 		raiseWith: 'ID must be greater than 1.'
 ]
+
+{ #category : 'tests' }
+ShipTest >> test038AShipCanTellPositionAndID [
+
+	| aShip |
+	aShip := Ship createWith: 1 and: 20.
+
+	self assert: aShip id equals: 1.
+	self assert: aShip position equals: 20
+]

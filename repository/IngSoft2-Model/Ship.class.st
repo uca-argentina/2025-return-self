@@ -86,14 +86,14 @@ Ship >> moveForward: aDistance [
 	^ self class createWith: id and: position + aDistance
 ]
 
+{ #category : 'accessing' }
+Ship >> position [
+
+	^ position
+]
+
 { #category : 'comparing' }
 Ship >> positionLowerThan: aNumber [
 
 	^ position < aNumber
-]
-
-{ #category : 'showing' }
-Ship >> retrievePosition [
-
-	^ id -> position
 ]

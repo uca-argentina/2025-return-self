@@ -56,7 +56,7 @@ Board >> applyEffectOn: aShip [
 Board >> cellOf: aShip [
 
 	| amountOfCellsAdvanced |
-	amountOfCellsAdvanced := aShip retrievePosition value.
+	amountOfCellsAdvanced := aShip position.
 	^ amountOfCellsAdvanced - 1 \\ cells + 1
 ]
 
@@ -82,7 +82,7 @@ Board >> initializeWith: cellsPerLap and: aWormhole [
 Board >> lapOf: aShip [
 
 	| amountOfCellsAdvanced |
-	amountOfCellsAdvanced := aShip retrievePosition value.
+	amountOfCellsAdvanced := aShip position.
 	^ amountOfCellsAdvanced - 1 // cells + 1
 ]
 

@@ -59,7 +59,7 @@ Game >> initializeWith: aShipList and: aSetOfDice and: aNumberOfLaps and: aBoard
 	laps := aNumberOfLaps
 ]
 
-{ #category : 'testing' }
+{ #category : 'checking' }
 Game >> isWinner: aShip [
 
 	| shipToVerify |
@@ -81,6 +81,13 @@ Game >> nextPlayerPlays [
 ]
 
 { #category : 'showing' }
+Game >> rankingPositions [
+
+	^ (ships sorted: [ :shipA :shipB | shipA position > shipB position ])
+		  collect: [ :each | each id ]
+]
+
+{ #category : 'showing' }
 Game >> retrievePositions [
 
 	^ ships inject: Dictionary new into: [ :accumulator :ship |
@@ -88,8 +95,8 @@ Game >> retrievePositions [
         real := board locationOf: ship.
         accumulator
             add: (real lap > laps
-                    ifTrue: [ ship retrievePosition key -> (board endOfLap: laps) ]
-                    ifFalse: [ ship retrievePosition key -> real ]);
+                    ifTrue: [ ship id -> (board endOfLap: laps) ]
+                    ifFalse: [ ship id -> real ]);
             yourself ]
 ]
 
